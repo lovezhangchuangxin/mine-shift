@@ -47,6 +47,9 @@ const variants = ref([
   { id: 'hex', name: '六边形模式', description: '六边形网格逻辑（6 邻居）。', locked: false },
   { id: 'area', name: '区域模式', description: '不规则区域内的地雷总数提示。', locked: false },
   { id: 'ghost', name: '幽灵模式', description: '数字提示会随点击而发生闪烁和偏移。', locked: false },
+  { id: 'colored', name: '颜色变体', description: '红蓝双色雷，数字仅提示对应颜色雷数。', locked: false },
+  { id: 'triad', name: '三元模式', description: '三角形网格，挑战 12 邻居逻辑。', locked: false },
+  { id: 'chain', name: '连锁反应', description: '核心雷与子雷机制，识破伪装的提示。', locked: false },
 ]);
 
 function selectVariant(id: string) {

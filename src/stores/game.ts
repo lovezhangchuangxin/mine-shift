@@ -12,6 +12,9 @@ import { SightVariant } from "../logic/variants/SightVariant";
 import { HexVariant } from "../logic/variants/HexVariant";
 import { AreaVariant } from "../logic/variants/AreaVariant";
 import { GhostVariant } from "../logic/variants/GhostVariant";
+import { ColoredVariant } from "../logic/variants/ColoredVariant";
+import { TriadVariant } from "../logic/variants/TriadVariant";
+import { ChainVariant } from "../logic/variants/ChainVariant";
 import { GameDifficulty, Point, GameStatus } from "../types/game";
 import { GameVariant } from "../logic/GameVariant";
 
@@ -44,6 +47,12 @@ export const useGameStore = defineStore("game", () => {
         return new AreaVariant();
       case "ghost":
         return new GhostVariant();
+      case "colored":
+        return new ColoredVariant();
+      case "triad":
+        return new TriadVariant();
+      case "chain":
+        return new ChainVariant();
       case "classic":
       default:
         return new ClassicVariant();

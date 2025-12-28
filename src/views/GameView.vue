@@ -75,7 +75,16 @@ const variantTitle = computed(() => {
     liar: '谎言模式',
     double: '双雷模式',
     knight: '骑士模式',
-    connected: '连通模式'
+    connected: '连通模式',
+    isolated: '孤岛模式',
+    line: '行列模式',
+    sight: '视距模式',
+    hex: '六边形模式',
+    area: '区域模式',
+    ghost: '幽灵模式',
+    colored: '颜色变体',
+    triad: '三元模式',
+    chain: '连锁反应'
   };
   return titles[variantId.value] || '未知模式';
 });

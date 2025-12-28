@@ -21,7 +21,20 @@
     <!-- 已揭开状态 -->
     <template v-if="cell.status === 'revealed'">
       <div class="w-full h-full bg-slate-800 border-[0.5px] border-slate-700 flex items-center justify-center">
-        <span v-if="cell.neighborMines > 0" :class="numberClass(cell.neighborMines)">
+        <!-- 颜色变体特殊显示 -->
+        <div v-if="cell.variantData?.redCount !== undefined || cell.variantData?.blueCount !== undefined" class="flex flex-col items-center justify-center scale-75 leading-none">
+          <span v-if="cell.variantData.redCount > 0" class="text-red-500 font-black">
+            {{ cell.variantData.redCount }}
+          </span>
+          <span v-if="cell.variantData.blueCount > 0" class="text-blue-500 font-black">
+            {{ cell.variantData.blueCount }}
+          </span>
+          <span v-if="cell.variantData.redCount === 0 && cell.variantData.blueCount === 0" class="text-slate-600">
+            0
+          </span>
+        </div>
+        <!-- 普通数字显示 -->
+        <span v-else-if="cell.neighborMines > 0" :class="numberClass(cell.neighborMines)">
           {{ cell.neighborMines }}
         </span>
       </div>
@@ -29,8 +42,9 @@
 
     <!-- 踩雷爆炸状态 -->
     <template v-if="cell.status === 'exploded'">
-      <div class="w-full h-full bg-red-600 flex items-center justify-center border border-red-500">
-        <Bomb :size="24" class="text-white animate__animated animate__pulse animate__infinite" />
+      <div class="w-full h-full bg-red-600 flex items-center justify-center border border-red-500" :class="{'!bg-blue-600 !border-blue-500': cell.variantData?.mineColor === 'blue'}">
+        <Bomb v-if="cell.variantData?.isCore !== false" :size="24" class="text-white animate__animated animate__pulse animate__infinite" />
+        <Zap v-else :size="20" class="text-yellow-200 animate__animated animate__flash animate__infinite" />
       </div>
     </template>
 
@@ -46,7 +60,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { CellData } from '../types/game';
-import { Flag, Bomb, X } from 'lucide-vue-next';
+import { Flag, Bomb, X, Zap } from 'lucide-vue-next';
 
 const props = defineProps<{
   cell: CellData
