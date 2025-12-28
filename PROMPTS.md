@@ -17,3 +17,5 @@
 9. 阻止所有页面的过度滚动（Overscroll/Bounce）效果：在 html, body 以及根容器上应用了 overscroll-behavior: none。
 
 10. 重新读取 AGENTS.md 的要求，并完成剩下的扫雷规则。
+
+11. 完善 README.md 并记录后续开发的 TODO 事项。
