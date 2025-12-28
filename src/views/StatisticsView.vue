@@ -57,11 +57,17 @@ import { useStatsStore } from '../stores/stats';
 const statsStore = useStatsStore();
 
 const variantDisplayData: Record<string, { name: string, description: string }> = {
-  classic: { name: '经典模式', description: '基础 8 邻居扫雷逻辑。' },
-  liar: { name: '谎言模式', description: '数字可能是不准确的。' },
-  double: { name: '双雷模式', description: '一个格子可能藏有两个雷。' },
-  knight: { name: '骑士模式', description: '按照国际象棋马走日的位置探测雷。' },
-  connected: { name: '连通模式', description: '所有地雷必须相互连接。' }
+  classic: { name: "经典模式", description: "基础 8 邻居扫雷逻辑。" },
+  liar: { name: "谎言模式", description: "数字可能是不准确的。" },
+  double: { name: "双雷模式", description: "一个格子可能藏有两个雷。" },
+  knight: { name: "骑士模式", description: "按照国际象棋马走日的位置探测雷。" },
+  connected: { name: "连通模式", description: "所有地雷必须相互连接。" },
+  isolated: { name: "孤岛模式", description: "任何两个地雷都不能相邻。" },
+  line: { name: "行列模式", description: "数字表示该行与该列中地雷的总数。" },
+  sight: { name: "视距模式", description: "数字表示向四个方向看去直到遇到雷为止的空地数。" },
+  hex: { name: "六边形模式", description: "六边形网格逻辑（6 邻居）。" },
+  area: { name: "区域模式", description: "不规则区域内的地雷总数提示。" },
+  ghost: { name: "幽灵模式", description: "数字提示会随点击而发生闪烁和偏移。" },
 };
 
 function calculateWinRate(id: string) {

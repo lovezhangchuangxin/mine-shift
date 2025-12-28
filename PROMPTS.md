@@ -15,3 +15,5 @@
 8. 修复设置和统计页面无法上下滚动的问题：移除了 App.vue 中的全局 overflow: hidden，并在根容器启用 overflow-y-auto。
 
 9. 阻止所有页面的过度滚动（Overscroll/Bounce）效果：在 html, body 以及根容器上应用了 overscroll-behavior: none。
+
+10. 重新读取 AGENTS.md 的要求，并完成剩下的扫雷规则。

@@ -48,17 +48,29 @@ export class GameCore {
   }
 
   private placeMines(exclude: Point) {
+    const neighbors = this.variant.getNeighbors(
+      exclude,
+      this.width,
+      this.height
+    );
+
+    // 如果变体提供了自定义布雷逻辑，则优先使用
+    if (
+      this.variant.customPlaceMines?.(
+        this.grid,
+        this.mineCount,
+        exclude,
+        neighbors
+      )
+    ) {
+      return;
+    }
+
     let minesPlaced = 0;
     while (minesPlaced < this.mineCount) {
       const x = Math.floor(Math.random() * this.width);
       const y = Math.floor(Math.random() * this.height);
 
-      // 避免在第一次点击的位置及其邻居处放雷（保证首踩不炸且周围有空位）
-      const neighbors = this.variant.getNeighbors(
-        exclude,
-        this.width,
-        this.height
-      );
       const isExclude =
         (x === exclude.x && y === exclude.y) ||
         neighbors.some((p) => p.x === x && p.y === y);
@@ -100,6 +112,7 @@ export class GameCore {
     }
 
     this.floodFill(p);
+    this.variant.onCellClick?.(p, this.grid);
     this.checkWin();
   }
 

@@ -1,27 +1,52 @@
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
-import { GameCore } from '../logic/GameCore';
-import { ClassicVariant } from '../logic/variants/ClassicVariant';
-import { KnightVariant } from '../logic/variants/KnightVariant';
-import { LiarVariant } from '../logic/variants/LiarVariant';
-import { DoubleVariant } from '../logic/variants/DoubleVariant';
-import { GameDifficulty, Point, GameStatus } from '../types/game';
-import { GameVariant } from '../logic/GameVariant';
+import { GameCore } from "../logic/GameCore";
+import { ClassicVariant } from "../logic/variants/ClassicVariant";
+import { KnightVariant } from "../logic/variants/KnightVariant";
+import { LiarVariant } from "../logic/variants/LiarVariant";
+import { DoubleVariant } from "../logic/variants/DoubleVariant";
+import { ConnectedVariant } from "../logic/variants/ConnectedVariant";
+import { IsolatedVariant } from "../logic/variants/IsolatedVariant";
+import { LineVariant } from "../logic/variants/LineVariant";
+import { SightVariant } from "../logic/variants/SightVariant";
+import { HexVariant } from "../logic/variants/HexVariant";
+import { AreaVariant } from "../logic/variants/AreaVariant";
+import { GhostVariant } from "../logic/variants/GhostVariant";
+import { GameDifficulty, Point, GameStatus } from "../types/game";
+import { GameVariant } from "../logic/GameVariant";
 
-export const useGameStore = defineStore('game', () => {
+export const useGameStore = defineStore("game", () => {
   const core = ref<GameCore>(new GameCore(new ClassicVariant()));
   const grid = ref(core.value.getGrid());
-  const status = ref<GameStatus>('ready');
+  const status = ref<GameStatus>("ready");
   const timer = ref(0);
   const timerInterval = ref<any>(null);
 
   function getVariantById(id: string): GameVariant {
     switch (id) {
-      case 'knight': return new KnightVariant();
-      case 'liar': return new LiarVariant();
-      case 'double': return new DoubleVariant();
-      case 'classic':
-      default: return new ClassicVariant();
+      case "knight":
+        return new KnightVariant();
+      case "liar":
+        return new LiarVariant();
+      case "double":
+        return new DoubleVariant();
+      case "connected":
+        return new ConnectedVariant();
+      case "isolated":
+        return new IsolatedVariant();
+      case "line":
+        return new LineVariant();
+      case "sight":
+        return new SightVariant();
+      case "hex":
+        return new HexVariant();
+      case "area":
+        return new AreaVariant();
+      case "ghost":
+        return new GhostVariant();
+      case "classic":
+      default:
+        return new ClassicVariant();
     }
   }
 

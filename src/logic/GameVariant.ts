@@ -23,6 +23,11 @@ export interface GameVariant {
   onInitialize?(grid: Grid): void;
 
   /**
+   * 自定义布雷逻辑。如果返回 true，则表示该变体已处理布雷，GameCore 不再执行默认布雷。
+   */
+  customPlaceMines?(grid: Grid, mineCount: number, exclude: Point, neighbors: Point[]): boolean;
+
+  /**
    * 点击方块时的特殊处理（如连锁反应、幽灵模式逻辑）。
    */
   onCellClick?(point: Point, grid: Grid): void;
