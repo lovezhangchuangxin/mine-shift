@@ -7,3 +7,5 @@
 4. 请按照之前设计的策划案 and 技术方案设计开发步骤，一步步完成开发
 
 5. 修复报错：Uncaught TypeError: Cannot read properties of undefined (reading 'length') at Proxy.\_sfc_render (GameBoard.vue:5:65)
+
+6. 继续完成后面的开发内容：实现了谎言模式 (Liar) 和双雷模式 (Double)，并重构了核心引擎以支持变体自定义初始化逻辑。

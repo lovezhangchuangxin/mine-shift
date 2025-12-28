@@ -4,7 +4,6 @@ import {
   GameStatus,
   GameDifficulty,
   CellStatus,
-  CellData,
 } from "../types/game";
 import { GameVariant } from "./GameVariant";
 
@@ -33,8 +32,8 @@ export class GameCore {
       Array.from({ length: this.width }, (_, x) => ({
         x,
         y,
-        isMine: false,
-        mineCount: 0,
+        isMine: 0,
+        neighborMines: 0,
         status: "unrevealed" as CellStatus,
       }))
     );
@@ -42,6 +41,7 @@ export class GameCore {
 
   public startGame(firstClick: Point) {
     this.placeMines(firstClick);
+    this.variant.onInitialize?.(this.grid);
     this.calculateAllNumbers();
     this.status = "playing";
     this.revealCell(firstClick);
@@ -63,8 +63,8 @@ export class GameCore {
         (x === exclude.x && y === exclude.y) ||
         neighbors.some((p) => p.x === x && p.y === y);
 
-      if (!this.grid[y][x].isMine && !isExclude) {
-        this.grid[y][x].isMine = true;
+      if (this.grid[y][x].isMine === 0 && !isExclude) {
+        this.grid[y][x].isMine = 1; // 默认放 1 颗雷
         minesPlaced++;
       }
     }
@@ -73,8 +73,8 @@ export class GameCore {
   private calculateAllNumbers() {
     for (let y = 0; y < this.height; y++) {
       for (let x = 0; x < this.width; x++) {
-        if (!this.grid[y][x].isMine) {
-          this.grid[y][x].mineCount = this.variant.calculateDisplayNumber(
+        if (this.grid[y][x].isMine === 0) {
+          this.grid[y][x].neighborMines = this.variant.calculateDisplayNumber(
             { x, y },
             this.grid
           );
@@ -94,7 +94,7 @@ export class GameCore {
     const cell = this.grid[p.y][p.x];
     if (cell.status !== "unrevealed") return;
 
-    if (cell.isMine) {
+    if (cell.isMine > 0) {
       this.gameOver(false, p);
       return;
     }
@@ -105,12 +105,12 @@ export class GameCore {
 
   private floodFill(p: Point) {
     const cell = this.grid[p.y][p.x];
-    if (cell.status !== "unrevealed" || cell.isMine) return;
+    if (cell.status !== "unrevealed" || cell.isMine > 0) return;
 
     cell.status = "revealed";
 
     // 如果是 0，则自动扩散
-    if (cell.mineCount === 0) {
+    if (cell.neighborMines === 0) {
       const neighbors = this.variant.getNeighbors(p, this.width, this.height);
       neighbors.forEach((np) => this.floodFill(np));
     }
@@ -129,14 +129,14 @@ export class GameCore {
   public chording(p: Point) {
     if (this.status !== "playing") return;
     const cell = this.grid[p.y][p.x];
-    if (cell.status !== "revealed" || cell.mineCount === 0) return;
+    if (cell.status !== "revealed" || cell.neighborMines === 0) return;
 
     const neighbors = this.variant.getNeighbors(p, this.width, this.height);
     const flaggedCount = neighbors.filter(
       (np) => this.grid[np.y][np.x].status === "flagged"
     ).length;
 
-    if (flaggedCount === cell.mineCount) {
+    if (flaggedCount === cell.neighborMines) {
       neighbors.forEach((np) => {
         if (this.grid[np.y][np.x].status === "unrevealed") {
           this.revealCell(np);
@@ -147,7 +147,7 @@ export class GameCore {
 
   private checkWin() {
     const isWin = this.grid.every((row) =>
-      row.every((cell) => cell.isMine || cell.status === "revealed")
+      row.every((cell) => cell.isMine > 0 || cell.status === "revealed")
     );
     if (isWin) {
       this.status = "won";
@@ -159,7 +159,7 @@ export class GameCore {
     // 揭开所有雷
     this.grid.forEach((row) => {
       row.forEach((cell) => {
-        if (cell.isMine) {
+        if (cell.isMine > 0) {
           if (cell.status !== "flagged") {
             cell.status = "exploded";
           }

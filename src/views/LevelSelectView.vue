@@ -36,12 +36,11 @@ import { ChevronLeft, Lock } from 'lucide-vue-next';
 const router = useRouter();
 
 const variants = ref([
-  { id: 'classic', name: '经典模式', description: '基础 8 邻居扫雷逻辑。', locked: false },
-  { id: 'liar', name: '谎言模式', description: '数字可能是不准确的。', locked: false },
-  { id: 'double', name: '双雷模式', description: '一个格子可能藏有两个雷。', locked: false },
-  { id: 'knight', name: '骑士模式', description: '按照国际象棋马走日的位置探测雷。', locked: false },
-  { id: 'connected', name: '连通模式', description: '所有地雷必须相互连接。', locked: false },
-  // ... 其他变体占位
+  { id: 'classic', name: '经典模式', description: '最基础的扫雷规则，揭开所有非雷方块即获胜。', locked: false },
+  { id: 'liar', name: '谎言模式', description: '网格中某些数字是错误的（实际数值 +/- 1）。你需要通过逻辑推理找出真相。', locked: false },
+  { id: 'double', name: '双雷模式', description: '每个方块可能包含 0、1 或 2 个地雷。数字显示的是周围方块中地雷的总颗数。', locked: false },
+  { id: 'knight', name: '骑士模式', description: '数字表示在该位置呈“马走日”距离（国际象棋骑士移动路径）的 8 个位置上的地雷总数。', locked: false },
+  { id: 'connected', name: '连通模式', description: '所有的地雷必须在水平或垂直方向上连成一个整体。', locked: false },
 ]);
 
 function selectVariant(id: string) {

@@ -3,6 +3,8 @@ import { ref, computed } from 'vue';
 import { GameCore } from '../logic/GameCore';
 import { ClassicVariant } from '../logic/variants/ClassicVariant';
 import { KnightVariant } from '../logic/variants/KnightVariant';
+import { LiarVariant } from '../logic/variants/LiarVariant';
+import { DoubleVariant } from '../logic/variants/DoubleVariant';
 import { GameDifficulty, Point, GameStatus } from '../types/game';
 import { GameVariant } from '../logic/GameVariant';
 
@@ -16,6 +18,8 @@ export const useGameStore = defineStore('game', () => {
   function getVariantById(id: string): GameVariant {
     switch (id) {
       case 'knight': return new KnightVariant();
+      case 'liar': return new LiarVariant();
+      case 'double': return new DoubleVariant();
       case 'classic':
       default: return new ClassicVariant();
     }

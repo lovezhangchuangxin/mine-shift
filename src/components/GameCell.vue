@@ -21,8 +21,8 @@
     <!-- 已揭开状态 -->
     <template v-if="cell.status === 'revealed'">
       <div class="w-full h-full bg-slate-800 border-[0.5px] border-slate-700 flex items-center justify-center">
-        <span v-if="cell.mineCount > 0" :class="numberClass(cell.mineCount)">
-          {{ cell.mineCount }}
+        <span v-if="cell.neighborMines > 0" :class="numberClass(cell.neighborMines)">
+          {{ cell.neighborMines }}
         </span>
       </div>
     </template>

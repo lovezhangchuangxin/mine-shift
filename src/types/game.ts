@@ -8,8 +8,8 @@ export interface Point {
 export interface CellData {
   x: number;
   y: number;
-  isMine: boolean;
-  mineCount: number; // 周围雷数
+  isMine: number; // 0: 无雷, 1: 单雷, 2: 双雷 (针对双雷模式)
+  neighborMines: number; // 周围雷总数
   status: CellStatus;
   variantData?: any; // 用于存储变体特定的额外数据
 }

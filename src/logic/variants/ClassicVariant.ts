@@ -24,7 +24,7 @@ export class ClassicVariant implements GameVariant {
   calculateDisplayNumber(point: Point, grid: Grid): number {
     const neighbors = this.getNeighbors(point, grid[0].length, grid.length);
     return neighbors.reduce((count, p) => {
-      return count + (grid[p.y][p.x].isMine ? 1 : 0);
+      return count + (grid[p.y][p.x].isMine > 0 ? 1 : 0);
     }, 0);
   }
 }
