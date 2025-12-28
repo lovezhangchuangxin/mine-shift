@@ -1,4 +1,4 @@
-import { CellData, Grid, Point } from '../types/game';
+import { Grid, Point } from '../types/game';
 
 export interface GameVariant {
   id: string;

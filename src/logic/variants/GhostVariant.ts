@@ -35,7 +35,7 @@ export class GhostVariant implements GameVariant {
     return realCount;
   }
 
-  onCellClick(point: Point, grid: Grid): void {
+  onCellClick(_point: Point, grid: Grid): void {
     // 每次点击后，随机刷新一些已揭开格子的数字（模拟幽灵闪烁）
     grid.forEach(row => row.forEach(cell => {
       if (cell.status === 'revealed' && Math.random() < 0.1) {

@@ -10,7 +10,7 @@ export interface VariantStats {
 
 export const useStatsStore = defineStore('stats', () => {
   const stats = ref<Record<string, VariantStats>>({});
-  const storePromise = load('stats.json', { autoSave: true });
+  const storePromise = load('stats.json', { autoSave: true, defaults: {} });
 
   async function loadStats() {
     const store = await storePromise;

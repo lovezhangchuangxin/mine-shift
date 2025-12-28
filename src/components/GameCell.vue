@@ -1,22 +1,19 @@
 <template>
-  <div 
+  <div
     class="relative w-10 h-10 flex items-center justify-center border transition-all duration-200 cursor-pointer text-lg font-bold select-none"
-    :class="cellClass"
-    @click.left="handleClick"
-    @click.right.prevent="$emit('flag')"
-    @dblclick="$emit('chord')"
-    @touchstart="handleTouchStart"
-    @touchend="handleTouchEnd"
-    @touchmove="handleTouchMove"
-  >
+    :class="cellClass" @click.left="handleClick" @click.right.prevent="$emit('flag')" @dblclick="$emit('chord')"
+    @touchstart="handleTouchStart" @touchend="handleTouchEnd" @touchmove="handleTouchMove">
     <!-- 未揭开状态 -->
     <template v-if="cell.status === 'unrevealed'">
-      <div class="w-full h-full bg-slate-700 hover:bg-slate-600 border-t-2 border-l-2 border-slate-600 border-b-2 border-r-2 border-slate-800 shadow-inner"></div>
+      <div
+        class="w-full h-full bg-slate-700 hover:bg-slate-600 border-t-2 border-l-2 border-slate-600 border-b-2 border-r-2 border-slate-800 shadow-inner">
+      </div>
     </template>
 
     <!-- 插旗状态 -->
     <template v-if="cell.status === 'flagged'">
-      <div class="w-full h-full bg-slate-700 border-t-2 border-l-2 border-slate-600 border-b-2 border-r-2 border-slate-800 flex items-center justify-center">
+      <div
+        class="w-full h-full bg-slate-700 border-t-2 border-l-2 border-slate-600 border-b-2 border-r-2 border-slate-800 flex items-center justify-center">
         <Flag :size="20" class="text-red-500 animate__animated animate__bounceIn" fill="currentColor" />
       </div>
     </template>
@@ -25,7 +22,8 @@
     <template v-if="cell.status === 'revealed'">
       <div class="w-full h-full bg-slate-800 border-[0.5px] border-slate-700 flex items-center justify-center">
         <!-- 颜色变体特殊显示 -->
-        <div v-if="cell.variantData?.redCount !== undefined || cell.variantData?.blueCount !== undefined" class="flex flex-col items-center justify-center scale-75 leading-none">
+        <div v-if="cell.variantData?.redCount !== undefined || cell.variantData?.blueCount !== undefined"
+          class="flex flex-col items-center justify-center scale-75 leading-none">
           <span v-if="cell.variantData.redCount > 0" class="text-red-500 font-black">
             {{ cell.variantData.redCount }}
           </span>
@@ -45,15 +43,18 @@
 
     <!-- 踩雷爆炸状态 -->
     <template v-if="cell.status === 'exploded'">
-      <div class="w-full h-full bg-red-600 flex items-center justify-center border border-red-500" :class="{'!bg-blue-600 !border-blue-500': cell.variantData?.mineColor === 'blue'}">
-        <Bomb v-if="cell.variantData?.isCore !== false" :size="24" class="text-white animate__animated animate__pulse animate__infinite" />
+      <div class="w-full h-full bg-red-600 flex items-center justify-center border border-red-500"
+        :class="{ '!bg-blue-600 !border-blue-500': cell.variantData?.mineColor === 'blue' }">
+        <Bomb v-if="cell.variantData?.isCore !== false" :size="24"
+          class="text-white animate__animated animate__pulse animate__infinite" />
         <Zap v-else :size="20" class="text-yellow-200 animate__animated animate__flash animate__infinite" />
       </div>
     </template>
 
     <!-- 标记错误状态 -->
     <template v-if="cell.status === 'wrong-flag'">
-      <div class="w-full h-full bg-slate-800 border-[0.5px] border-slate-700 flex items-center justify-center opacity-50">
+      <div
+        class="w-full h-full bg-slate-800 border-[0.5px] border-slate-700 flex items-center justify-center opacity-50">
         <X :size="24" class="text-red-400" />
       </div>
     </template>
@@ -91,11 +92,11 @@ function handleClick() {
   emit('reveal');
 }
 
-function handleTouchStart(e: TouchEvent) {
-  // e.preventDefault(); // 谨慎使用，可能会阻止滚动
+function handleTouchStart(_e: TouchEvent) {
+  // _e.preventDefault(); // 谨慎使用，可能会阻止滚动
   isLongPress.value = false;
   touchStartTime.value = Date.now();
-  
+
   // 处理双击 (Chording)
   const now = Date.now();
   if (now - lastTapTime.value < 300 && lastTapTime.value !== 0) {
@@ -122,7 +123,7 @@ function handleTouchEnd(e: TouchEvent) {
     clearTimeout(longPressTimer.value);
     longPressTimer.value = null;
   }
-  
+
   if (isLongPress.value) {
     e.preventDefault(); // 防止触发 click
     isLongPress.value = false;
@@ -158,4 +159,3 @@ function numberClass(num: number) {
   -webkit-tap-highlight-color: transparent;
 }
 </style>
-

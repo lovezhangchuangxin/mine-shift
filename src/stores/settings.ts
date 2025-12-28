@@ -11,7 +11,7 @@ export const useSettingsStore = defineStore('settings', () => {
     mines: 10
   });
 
-  const storePromise = load('settings.json', { autoSave: true });
+  const storePromise = load('settings.json', { autoSave: true, defaults: {} });
 
   async function loadSettings() {
     const store = await storePromise;
@@ -20,7 +20,7 @@ export const useSettingsStore = defineStore('settings', () => {
     const savedDifficulty = await store.get<any>('difficulty');
 
     if (savedTheme) theme.value = savedTheme;
-    if (savedVolume !== null) volume.value = savedVolume;
+    if (typeof savedVolume === 'number') volume.value = savedVolume;
     if (savedDifficulty) difficulty.value = savedDifficulty;
   }
 
