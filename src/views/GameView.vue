@@ -1,14 +1,14 @@
 <template>
-  <div class="min-h-screen bg-slate-900 text-white flex flex-col items-center p-8">
+  <div class="min-h-screen bg-slate-900 text-white flex flex-col items-center p-4 md:p-8">
     <div class="max-w-4xl w-full flex flex-col items-center">
       <!-- 顶部返回与标题 -->
-      <div class="w-full flex justify-between items-center mb-8">
+      <div class="w-full flex justify-between items-center mb-6 md:mb-8">
         <router-link to="/levels" class="flex items-center text-slate-400 hover:text-white transition-colors">
-          <ChevronLeft :size="24" />
-          <span>返回关卡</span>
+          <ChevronLeft :size="20" class="md:w-6 md:h-6" />
+          <span class="text-sm md:text-base">返回</span>
         </router-link>
-        <h2 class="text-2xl font-bold text-blue-400">{{ variantTitle }}</h2>
-        <div class="w-24"></div> <!-- 占位平衡 -->
+        <h2 class="text-xl md:text-2xl font-bold text-blue-400 truncate px-2">{{ variantTitle }}</h2>
+        <div class="w-12 md:w-24"></div> <!-- 占位平衡 -->
       </div>
 
       <!-- 游戏控制栏 -->

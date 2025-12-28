@@ -1,14 +1,14 @@
 <template>
-  <div class="min-h-screen bg-slate-900 text-white p-8">
+  <div class="min-h-screen bg-slate-900 text-white p-4 md:p-8">
     <div class="max-w-2xl mx-auto">
-      <div class="flex items-center mb-12">
-        <router-link to="/" class="mr-6 p-2 hover:bg-slate-800 rounded-full transition-colors">
-          <ChevronLeft :size="32" />
+      <div class="flex items-center mb-8 md:mb-12">
+        <router-link to="/" class="mr-4 md:mr-6 p-2 hover:bg-slate-800 rounded-full transition-colors">
+          <ChevronLeft :size="24" class="md:w-8 md:h-8" />
         </router-link>
-        <h1 class="text-4xl font-bold text-blue-400">游戏设置</h1>
+        <h1 class="text-2xl md:text-4xl font-bold text-blue-400">游戏设置</h1>
       </div>
 
-      <div class="space-y-12">
+      <div class="space-y-8 md:space-y-12">
         <!-- 难度设置 -->
         <section>
           <div class="flex items-center mb-6 text-xl font-semibold border-b border-slate-800 pb-2">

@@ -1,5 +1,8 @@
 <template>
-  <div class="min-h-screen bg-slate-900 overflow-y-auto overscroll-none">
+  <div 
+    class="min-h-screen bg-slate-900 overflow-y-auto overscroll-none"
+    @contextmenu.prevent
+  >
     <router-view v-slot="{ Component }">
       <transition
         name="fade"

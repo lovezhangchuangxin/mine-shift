@@ -1,22 +1,22 @@
 <template>
-  <div class="min-h-screen bg-slate-900 text-white p-8">
+  <div class="min-h-screen bg-slate-900 text-white p-4 md:p-8">
     <div class="max-w-4xl mx-auto">
-      <div class="flex items-center mb-12">
-        <router-link to="/" class="mr-6 p-2 hover:bg-slate-800 rounded-full transition-colors">
-          <ChevronLeft :size="32" />
+      <div class="flex items-center mb-8 md:mb-12">
+        <router-link to="/" class="mr-4 md:mr-6 p-2 hover:bg-slate-800 rounded-full transition-colors">
+          <ChevronLeft :size="24" class="md:w-8 md:h-8" />
         </router-link>
-        <h1 class="text-4xl font-bold text-blue-400">游戏统计</h1>
+        <h1 class="text-2xl md:text-4xl font-bold text-blue-400">游戏统计</h1>
       </div>
 
-      <div class="space-y-6">
+      <div class="space-y-4 md:space-y-6">
         <div v-for="(data, id) in variantDisplayData" :key="id" 
-             class="bg-slate-800 p-6 rounded-xl border border-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-6">
+             class="bg-slate-800 p-4 md:p-6 rounded-xl border border-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-6">
           <div class="flex-1">
-            <h3 class="text-xl font-bold mb-2">{{ data.name }}</h3>
-            <p class="text-slate-400 text-sm">{{ data.description }}</p>
+            <h3 class="text-lg md:text-xl font-bold mb-1 md:mb-2">{{ data.name }}</h3>
+            <p class="text-slate-400 text-xs md:text-sm">{{ data.description }}</p>
           </div>
           
-          <div class="flex gap-8 items-center">
+          <div class="flex gap-4 md:gap-8 items-center justify-between md:justify-end">
             <div class="text-center">
               <p class="text-slate-500 text-xs uppercase mb-1">胜 / 负</p>
               <p class="text-lg font-mono">
@@ -68,6 +68,9 @@ const variantDisplayData: Record<string, { name: string, description: string }> 
   hex: { name: "六边形模式", description: "六边形网格逻辑（6 邻居）。" },
   area: { name: "区域模式", description: "不规则区域内的地雷总数提示。" },
   ghost: { name: "幽灵模式", description: "数字提示会随点击而发生闪烁和偏移。" },
+  colored: { name: "颜色变体", description: "红蓝双色雷及其颜色提示。" },
+  triad: { name: "三元模式", description: "三角形网格 12 邻居挑战。" },
+  chain: { name: "连锁反应", description: "区分核心雷与子雷的探测。" },
 };
 
 function calculateWinRate(id: string) {

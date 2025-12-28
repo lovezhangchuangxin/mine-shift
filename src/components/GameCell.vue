@@ -2,9 +2,12 @@
   <div 
     class="relative w-10 h-10 flex items-center justify-center border transition-all duration-200 cursor-pointer text-lg font-bold select-none"
     :class="cellClass"
-    @click.left="$emit('reveal')"
+    @click.left="handleClick"
     @click.right.prevent="$emit('flag')"
     @dblclick="$emit('chord')"
+    @touchstart="handleTouchStart"
+    @touchend="handleTouchEnd"
+    @touchmove="handleTouchMove"
   >
     <!-- 未揭开状态 -->
     <template v-if="cell.status === 'unrevealed'">
@@ -58,7 +61,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { CellData } from '../types/game';
 import { Flag, Bomb, X, Zap } from 'lucide-vue-next';
 
@@ -66,13 +69,73 @@ const props = defineProps<{
   cell: CellData
 }>();
 
-defineEmits(['reveal', 'flag', 'chord']);
+const emit = defineEmits(['reveal', 'flag', 'chord']);
+
+const longPressTimer = ref<any>(null);
+const isLongPress = ref(false);
+const touchStartTime = ref(0);
+const lastTapTime = ref(0);
 
 const cellClass = computed(() => {
   return {
     'scale-95': props.cell.status === 'revealed' || props.cell.status === 'exploded',
   };
 });
+
+function handleClick() {
+  // 防止在长按后触发点击
+  if (isLongPress.value) {
+    isLongPress.value = false;
+    return;
+  }
+  emit('reveal');
+}
+
+function handleTouchStart(e: TouchEvent) {
+  // e.preventDefault(); // 谨慎使用，可能会阻止滚动
+  isLongPress.value = false;
+  touchStartTime.value = Date.now();
+  
+  // 处理双击 (Chording)
+  const now = Date.now();
+  if (now - lastTapTime.value < 300 && lastTapTime.value !== 0) {
+    emit('chord');
+    lastTapTime.value = 0;
+    if (longPressTimer.value) clearTimeout(longPressTimer.value);
+    return;
+  }
+  lastTapTime.value = now;
+
+  // 设置长按定时器 (500ms)
+  longPressTimer.value = setTimeout(() => {
+    isLongPress.value = true;
+    emit('flag');
+    // 震动反馈
+    if (window.navigator.vibrate) {
+      window.navigator.vibrate(50);
+    }
+  }, 500);
+}
+
+function handleTouchEnd(e: TouchEvent) {
+  if (longPressTimer.value) {
+    clearTimeout(longPressTimer.value);
+    longPressTimer.value = null;
+  }
+  
+  if (isLongPress.value) {
+    e.preventDefault(); // 防止触发 click
+    isLongPress.value = false;
+  }
+}
+
+function handleTouchMove() {
+  // 如果手指移动，取消长按
+  if (longPressTimer.value) {
+    clearTimeout(longPressTimer.value);
+    longPressTimer.value = null;
+  }
+}
 
 function numberClass(num: number) {
   const colors = [
@@ -89,4 +152,10 @@ function numberClass(num: number) {
   return colors[num] || 'text-white';
 }
 </script>
+
+<style scoped>
+.relative {
+  -webkit-tap-highlight-color: transparent;
+}
+</style>
 
