@@ -1,0 +1,90 @@
+import { defineStore } from 'pinia';
+import { ref, computed } from 'vue';
+import { GameCore } from '../logic/GameCore';
+import { ClassicVariant } from '../logic/variants/ClassicVariant';
+import { KnightVariant } from '../logic/variants/KnightVariant';
+import { GameDifficulty, Point, GameStatus } from '../types/game';
+import { GameVariant } from '../logic/GameVariant';
+
+export const useGameStore = defineStore('game', () => {
+  const core = ref<GameCore>(new GameCore(new ClassicVariant()));
+  const grid = ref(core.value.getGrid());
+  const status = ref<GameStatus>('ready');
+  const timer = ref(0);
+  const timerInterval = ref<any>(null);
+
+  function getVariantById(id: string): GameVariant {
+    switch (id) {
+      case 'knight': return new KnightVariant();
+      case 'classic':
+      default: return new ClassicVariant();
+    }
+  }
+
+  function initGame(variantId: string, difficulty: GameDifficulty) {
+    const variant = getVariantById(variantId);
+    core.value = new GameCore(variant);
+    core.value.init(difficulty);
+    updateState();
+    resetTimer();
+  }
+
+  function updateState() {
+    grid.value = [...core.value.getGrid().map(row => [...row])];
+    status.value = core.value.getStatus();
+    
+    if (status.value === 'playing' && !timerInterval.value) {
+      startTimer();
+    } else if (status.value !== 'playing') {
+      stopTimer();
+    }
+  }
+
+  function handleReveal(p: Point) {
+    core.value.revealCell(p);
+    updateState();
+  }
+
+  function handleFlag(p: Point) {
+    core.value.toggleFlag(p);
+    updateState();
+  }
+
+  function handleChording(p: Point) {
+    core.value.chording(p);
+    updateState();
+  }
+
+  function startTimer() {
+    if (timerInterval.value) return;
+    timerInterval.value = setInterval(() => {
+      timer.value++;
+    }, 1000);
+  }
+
+  function stopTimer() {
+    if (timerInterval.value) {
+      clearInterval(timerInterval.value);
+      timerInterval.value = null;
+    }
+  }
+
+  function resetTimer() {
+    stopTimer();
+    timer.value = 0;
+  }
+
+  const remainingMines = computed(() => core.value.getRemainingMines());
+
+  return {
+    grid,
+    status,
+    timer,
+    remainingMines,
+    initGame,
+    handleReveal,
+    handleFlag,
+    handleChording
+  };
+});
+

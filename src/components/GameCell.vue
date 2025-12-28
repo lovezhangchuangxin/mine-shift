@@ -1,0 +1,78 @@
+<template>
+  <div 
+    class="relative w-10 h-10 flex items-center justify-center border transition-all duration-200 cursor-pointer text-lg font-bold select-none"
+    :class="cellClass"
+    @click.left="$emit('reveal')"
+    @click.right.prevent="$emit('flag')"
+    @dblclick="$emit('chord')"
+  >
+    <!-- 未揭开状态 -->
+    <template v-if="cell.status === 'unrevealed'">
+      <div class="w-full h-full bg-slate-700 hover:bg-slate-600 border-t-2 border-l-2 border-slate-600 border-b-2 border-r-2 border-slate-800 shadow-inner"></div>
+    </template>
+
+    <!-- 插旗状态 -->
+    <template v-if="cell.status === 'flagged'">
+      <div class="w-full h-full bg-slate-700 border-t-2 border-l-2 border-slate-600 border-b-2 border-r-2 border-slate-800 flex items-center justify-center">
+        <Flag :size="20" class="text-red-500 animate__animated animate__bounceIn" fill="currentColor" />
+      </div>
+    </template>
+
+    <!-- 已揭开状态 -->
+    <template v-if="cell.status === 'revealed'">
+      <div class="w-full h-full bg-slate-800 border-[0.5px] border-slate-700 flex items-center justify-center">
+        <span v-if="cell.mineCount > 0" :class="numberClass(cell.mineCount)">
+          {{ cell.mineCount }}
+        </span>
+      </div>
+    </template>
+
+    <!-- 踩雷爆炸状态 -->
+    <template v-if="cell.status === 'exploded'">
+      <div class="w-full h-full bg-red-600 flex items-center justify-center border border-red-500">
+        <Bomb :size="24" class="text-white animate__animated animate__pulse animate__infinite" />
+      </div>
+    </template>
+
+    <!-- 标记错误状态 -->
+    <template v-if="cell.status === 'wrong-flag'">
+      <div class="w-full h-full bg-slate-800 border-[0.5px] border-slate-700 flex items-center justify-center opacity-50">
+        <X :size="24" class="text-red-400" />
+      </div>
+    </template>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed } from 'vue';
+import { CellData } from '../types/game';
+import { Flag, Bomb, X } from 'lucide-vue-next';
+
+const props = defineProps<{
+  cell: CellData
+}>();
+
+defineEmits(['reveal', 'flag', 'chord']);
+
+const cellClass = computed(() => {
+  return {
+    'scale-95': props.cell.status === 'revealed' || props.cell.status === 'exploded',
+  };
+});
+
+function numberClass(num: number) {
+  const colors = [
+    '',
+    'text-blue-400',
+    'text-green-400',
+    'text-red-400',
+    'text-purple-400',
+    'text-yellow-400',
+    'text-cyan-400',
+    'text-orange-400',
+    'text-gray-400'
+  ];
+  return colors[num] || 'text-white';
+}
+</script>
+
