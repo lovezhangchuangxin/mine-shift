@@ -1,51 +1,54 @@
 <template>
-  <div class="min-h-screen bg-slate-900 text-white flex flex-col items-center p-4 md:p-8">
-    <div class="max-w-4xl w-full flex flex-col items-center">
-      <!-- 顶部返回与标题 -->
-      <div class="w-full flex justify-between items-center mb-6 md:mb-8">
-        <router-link to="/levels" class="flex items-center text-slate-400 hover:text-white transition-colors">
-          <ChevronLeft :size="20" class="md:w-6 md:h-6" />
-          <span class="text-sm md:text-base">返回</span>
-        </router-link>
-        <h2 class="text-xl md:text-2xl font-bold text-blue-400 truncate px-2">{{ variantTitle }}</h2>
-        <div class="w-12 md:w-24"></div> <!-- 占位平衡 -->
-      </div>
+  <div class="h-screen bg-slate-900 text-white flex flex-col p-4 md:p-8 overflow-hidden">
+    <!-- 顶部返回与标题 (固定在顶部) -->
+    <div class="max-w-4xl w-full mx-auto flex justify-between items-center mb-4">
+      <router-link to="/levels" class="flex items-center text-slate-400 hover:text-white transition-colors">
+        <ChevronLeft :size="20" class="md:w-6 md:h-6" />
+        <span class="text-sm md:text-base">返回</span>
+      </router-link>
+      <h2 class="text-xl md:text-2xl font-bold text-blue-400 truncate px-2">{{ variantTitle }}</h2>
+      <div class="w-12 md:w-24"></div> <!-- 占位平衡 -->
+    </div>
 
-      <!-- 游戏控制栏 -->
-      <ControlBar 
-        :status="gameStore.status" 
-        :mines="gameStore.remainingMines" 
-        :time="gameStore.timer"
-        @reset="restart"
-      />
-
-      <!-- 游戏主棋盘 -->
-      <div class="relative">
-        <GameBoard 
-          :grid="gameStore.grid"
-          @reveal="gameStore.handleReveal"
-          @flag="gameStore.handleFlag"
-          @chord="gameStore.handleChording"
+    <!-- 游戏核心区域 (垂直居中并向上偏移) -->
+    <div class="flex-1 flex flex-col items-center justify-center overflow-auto pb-[10vh]">
+      <div class="max-w-4xl w-full flex flex-col items-center">
+        <!-- 游戏控制栏 -->
+        <ControlBar 
+          :status="gameStore.status" 
+          :mines="gameStore.remainingMines" 
+          :time="gameStore.timer"
+          @reset="restart"
         />
 
-        <!-- 遮罩层 (胜利/失败) -->
-        <transition name="fade">
-          <div v-if="gameStore.status === 'won' || gameStore.status === 'lost'" 
-               class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm rounded-xl flex items-center justify-center">
-            <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 shadow-2xl text-center animate__animated animate__zoomIn">
-              <h3 class="text-4xl font-bold mb-4" :class="gameStore.status === 'won' ? 'text-yellow-400' : 'text-red-400'">
-                {{ gameStore.status === 'won' ? '任务完成!' : '任务失败' }}
-              </h3>
-              <p class="text-slate-400 mb-6">用时: {{ gameStore.timer }} 秒</p>
-              <button 
-                @click="restart"
-                class="px-8 py-3 bg-blue-600 hover:bg-blue-500 rounded-lg font-bold transition-all active:scale-95"
-              >
-                再试一次
-              </button>
+        <!-- 游戏主棋盘 -->
+        <div class="relative">
+          <GameBoard 
+            :grid="gameStore.grid"
+            @reveal="gameStore.handleReveal"
+            @flag="gameStore.handleFlag"
+            @chord="gameStore.handleChording"
+          />
+
+          <!-- 遮罩层 (胜利/失败) -->
+          <transition name="fade">
+            <div v-if="gameStore.status === 'won' || gameStore.status === 'lost'" 
+                 class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm rounded-xl flex items-center justify-center z-10">
+              <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 shadow-2xl text-center animate__animated animate__zoomIn">
+                <h3 class="text-4xl font-bold mb-4" :class="gameStore.status === 'won' ? 'text-yellow-400' : 'text-red-400'">
+                  {{ gameStore.status === 'won' ? '任务完成!' : '任务失败' }}
+                </h3>
+                <p class="text-slate-400 mb-6">用时: {{ gameStore.timer }} 秒</p>
+                <button 
+                  @click="restart"
+                  class="px-8 py-3 bg-blue-600 hover:bg-blue-500 rounded-lg font-bold transition-all active:scale-95"
+                >
+                  再试一次
+                </button>
+              </div>
             </div>
-          </div>
-        </transition>
+          </transition>
+        </div>
       </div>
     </div>
   </div>
