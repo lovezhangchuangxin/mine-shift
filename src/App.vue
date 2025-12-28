@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-slate-900 overflow-hidden">
+  <div class="min-h-screen bg-slate-900 overflow-y-auto overscroll-none">
     <router-view v-slot="{ Component }">
       <transition
         name="fade"
@@ -26,6 +26,10 @@ body {
   @apply antialiased select-none cursor-default;
   margin: 0;
   padding: 0;
-  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html {
+  overscroll-behavior: none;
 }
 </style>

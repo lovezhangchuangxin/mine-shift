@@ -57,6 +57,7 @@ import { useRoute } from 'vue-router';
 import { ChevronLeft } from 'lucide-vue-next';
 import { useGameStore } from '../stores/game';
 import { useSettingsStore } from '../stores/settings';
+import { useStatsStore } from '../stores/stats';
 import ControlBar from '../components/ControlBar.vue';
 import GameBoard from '../components/GameBoard.vue';
 import confetti from 'canvas-confetti';
@@ -64,6 +65,7 @@ import confetti from 'canvas-confetti';
 const route = useRoute();
 const gameStore = useGameStore();
 const settingsStore = useSettingsStore();
+const statsStore = useStatsStore();
 
 const variantId = computed(() => route.params.variant as string);
 
@@ -82,7 +84,7 @@ function restart() {
   gameStore.initGame(variantId.value, settingsStore.difficulty);
 }
 
-// 胜利撒花
+// 胜利撒花与记录统计
 watch(() => gameStore.status, (newStatus) => {
   if (newStatus === 'won') {
     confetti({
@@ -91,6 +93,9 @@ watch(() => gameStore.status, (newStatus) => {
       origin: { y: 0.6 },
       colors: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444']
     });
+    statsStore.recordGame(variantId.value, true, gameStore.timer);
+  } else if (newStatus === 'lost') {
+    statsStore.recordGame(variantId.value, false, gameStore.timer);
   }
 });
 

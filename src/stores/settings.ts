@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
+import { load } from '@tauri-apps/plugin-store';
 
 export const useSettingsStore = defineStore('settings', () => {
   const theme = ref('default');
@@ -10,12 +11,44 @@ export const useSettingsStore = defineStore('settings', () => {
     mines: 10
   });
 
-  // 未来可以集成 tauri-plugin-store 的 load/save 逻辑
-  
+  const storePromise = load('settings.json', { autoSave: true });
+
+  async function loadSettings() {
+    const store = await storePromise;
+    const savedTheme = await store.get<string>('theme');
+    const savedVolume = await store.get<number>('volume');
+    const savedDifficulty = await store.get<any>('difficulty');
+
+    if (savedTheme) theme.value = savedTheme;
+    if (savedVolume !== null) volume.value = savedVolume;
+    if (savedDifficulty) difficulty.value = savedDifficulty;
+  }
+
+  async function updateTheme(newTheme: string) {
+    theme.value = newTheme;
+    const store = await storePromise;
+    await store.set('theme', newTheme);
+  }
+
+  async function updateVolume(newVolume: number) {
+    volume.value = newVolume;
+    const store = await storePromise;
+    await store.set('volume', newVolume);
+  }
+
+  async function updateDifficulty(newDifficulty: any) {
+    difficulty.value = newDifficulty;
+    const store = await storePromise;
+    await store.set('difficulty', newDifficulty);
+  }
+
   return {
     theme,
     volume,
-    difficulty
+    difficulty,
+    loadSettings,
+    updateTheme,
+    updateVolume,
+    updateDifficulty
   };
 });
-

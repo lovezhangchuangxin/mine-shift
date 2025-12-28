@@ -9,3 +9,9 @@
 5. 修复报错：Uncaught TypeError: Cannot read properties of undefined (reading 'length') at Proxy.\_sfc_render (GameBoard.vue:5:65)
 
 6. 继续完成后面的开发内容：实现了谎言模式 (Liar) 和双雷模式 (Double)，并重构了核心引擎以支持变体自定义初始化逻辑。
+
+7. 在完成其他模式之前，先完成设置和统计功能：实现了基于 Pinia 和 tauri-plugin-store 的持久化设置与统计功能。
+
+8. 修复设置和统计页面无法上下滚动的问题：移除了 App.vue 中的全局 overflow: hidden，并在根容器启用 overflow-y-auto。
+
+9. 阻止所有页面的过度滚动（Overscroll/Bounce）效果：在 html, body 以及根容器上应用了 overscroll-behavior: none。
